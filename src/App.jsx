@@ -6,6 +6,8 @@ function App() {
 
   const startAudio = () => {
     if (audioRef.current) {
+      audioRef.current.volume = 0.2; 
+      audioRef.current.muted = false; 
       audioRef.current.play().catch(() => {});
     }
   };
@@ -33,7 +35,7 @@ function App() {
       >
         <source src="video/galaxy.mp4" type="video/mp4" />
       </video>
-      <audio ref={audioRef} loop>
+      <audio ref={audioRef} loop volume={0}>
         <source src="audio/h.mp3" type="audio/mp3" />
       </audio>
 
@@ -69,22 +71,29 @@ function App() {
             Wishing you a year filled with{" "}
             <span className="font-semibold text-gold">joy</span>,{" "}
             <span className="font-semibold text-gold">success</span>, and{" "}
-            <span className="font-semibold text-gold">endless possibilities</span>
+            <span className="font-semibold text-gold">
+              endless possibilities
+            </span>
           </p>
 
           <p className="text-white">
             Warm wishes from <br />
-            <span className="font-semibold text-gold text-2xl">Abhishek Jha</span>
-            <br /><br />
+            <span className="font-semibold text-gold text-2xl">
+              Abhishek Jha
+            </span>
+            <br /> <br />
+            <span className=" text-gold text-xl">
+              Follow
+            </span> 
+            <br />
             <a
               href="https://www.instagram.com/thecode_director/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-col items-center gap-2 text-gold"
             >
-              Follow
               <img
-                className="h-10 w-10 rounded-xl"
+                className="h-10 w-10 rounded-xl absolute"
                 src="https://th.bing.com/th/id/OIP.ho1dc1a3VpPFl1Fy3pv5vAHaHZ?w=197&h=196&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
                 alt="Instagram"
               />
